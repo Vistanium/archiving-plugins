@@ -824,6 +824,10 @@
           "hint": {
             "type": "string"
           },
+          "match_mode": {
+            "description": "exact: every page holds every word as typed. near: nothing matched exactly, so these pages hold any of the words, allowing spelling slips; call them near matches. Absent when there are no words.",
+            "type": "string"
+          },
           "next_cursor": {
             "description": "Pass as cursor to get the next results; absent on the last.",
             "type": "string"
@@ -842,16 +846,6 @@
               },
               "matching": {
                 "type": "string"
-              },
-              "not_supported": {
-                "description": "Operators in the query that were searched as ordinary words because search doesn't support them yet.",
-                "items": {
-                  "type": "string"
-                },
-                "type": [
-                  "null",
-                  "array"
-                ]
               },
               "pages_held": {
                 "description": "With both from and to: pages the archive holds in those dates (and publication), whatever the query. A small number means the results are a small sample of what was printed.",
@@ -917,7 +911,7 @@
                   "type": "string"
                 },
                 "match_type": {
-                  "description": "literal_ocr: the words are in the page text; summary_match: in the summary; related: similar in meaning, the words may not appear.",
+                  "description": "literal_ocr: the words are in the page text; summary_match: in the summary; related: matched, but not shown in the page text: the words may be in the summary in another form, or, in near matches, differ by a spelling slip.",
                   "type": "string"
                 },
                 "page_id": {
