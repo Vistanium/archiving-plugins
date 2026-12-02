@@ -803,7 +803,7 @@
             "type": "string"
           },
           "sort": {
-            "description": "relevance (the default with words), oldest (the default with no words) or newest. Oldest and newest require every word to appear.",
+            "description": "relevance (the default with words), oldest (the default with no words) or newest. Every sort requires every word to appear; relevance also ranks by spelling-tolerant matches and meaning.",
             "type": "string"
           },
           "to": {
@@ -825,7 +825,7 @@
             "type": "string"
           },
           "match_mode": {
-            "description": "exact: every page holds every word as typed. near: nothing matched exactly, so these pages hold any of the words, allowing spelling slips; call them near matches. Absent when there are no words.",
+            "description": "exact: every page holds every word (plurals, possessives and UK/US spellings count). near: nothing matched exactly, so these pages hold some of the words; call them near matches. Absent with no words, with search operators, or when nothing matched.",
             "type": "string"
           },
           "next_cursor": {
@@ -911,7 +911,7 @@
                   "type": "string"
                 },
                 "match_type": {
-                  "description": "literal_ocr: the words are in the page text; summary_match: in the summary; related: matched, but not shown in the page text: the words may be in the summary in another form, or, in near matches, differ by a spelling slip.",
+                  "description": "literal_ocr: the words are in the page text; summary_match: in the summary; related: matched, but no matching words could be shown from the page text; the match may be in the summary only.",
                   "type": "string"
                 },
                 "page_id": {
