@@ -803,7 +803,7 @@
             "type": "string"
           },
           "sort": {
-            "description": "relevance (the default with words), oldest (the default with no words) or newest. Oldest and newest require every word to appear.",
+            "description": "relevance (the default with words), oldest (the default with no words) or newest. Every sort requires every word to appear; relevance also ranks by spelling-tolerant matches and meaning.",
             "type": "string"
           },
           "to": {
@@ -824,6 +824,10 @@
           "hint": {
             "type": "string"
           },
+          "match_mode": {
+            "description": "exact: every page holds every word (plurals, possessives and UK/US spellings count). near: nothing matched exactly, so these pages hold some of the words; call them near matches. Absent with no words, with search operators, or when nothing matched.",
+            "type": "string"
+          },
           "next_cursor": {
             "description": "Pass as cursor to get the next results; absent on the last.",
             "type": "string"
@@ -842,16 +846,6 @@
               },
               "matching": {
                 "type": "string"
-              },
-              "not_supported": {
-                "description": "Operators in the query that were searched as ordinary words because search doesn't support them yet.",
-                "items": {
-                  "type": "string"
-                },
-                "type": [
-                  "null",
-                  "array"
-                ]
               },
               "pages_held": {
                 "description": "With both from and to: pages the archive holds in those dates (and publication), whatever the query. A small number means the results are a small sample of what was printed.",
@@ -917,7 +911,7 @@
                   "type": "string"
                 },
                 "match_type": {
-                  "description": "literal_ocr: the words are in the page text; summary_match: in the summary; related: similar in meaning, the words may not appear.",
+                  "description": "literal_ocr: the words are in the page text; summary_match: in the summary; related: matched, but no matching words could be shown from the page text; the match may be in the summary only.",
                   "type": "string"
                 },
                 "page_id": {
