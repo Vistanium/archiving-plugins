@@ -914,6 +914,10 @@
                   "description": "literal_ocr: the words are in the page text; summary_match: in the summary; related: matched, but no matching words could be shown from the page text; the match may be in the summary only.",
                   "type": "string"
                 },
+                "missing_words": {
+                  "description": "True when the page lacks some of the words and came in on a passage close in meaning, shown in match; never cite it as a page that mentions them.",
+                  "type": "boolean"
+                },
                 "page_id": {
                   "type": "string"
                 },
